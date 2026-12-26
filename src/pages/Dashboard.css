@@ -1,0 +1,18 @@
+.dashboard-map .leaflet-tile {
+  filter: brightness(0.72) invert(1) hue-rotate(180deg) saturate(0.7);
+}
+
+.dashboard-map .leaflet-control-zoom a {
+  border-color: rgb(34 211 238 / 30%);
+  background: #06182e;
+  color: #a5f3fc;
+}
+
+.dashboard-map .leaflet-control-attribution {
+  background: rgb(6 24 46 / 85%);
+  color: #94a3b8;
+}
+
+.dashboard-map .leaflet-control-attribution a {
+  color: #67e8f9;
+}
