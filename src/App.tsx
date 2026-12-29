@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   LayoutDashboard,
   Activity,
@@ -16,10 +16,20 @@ import {
   ShieldAlert,
   TrendingUp,
 } from "lucide-react";
-import { Navigate, NavLink, Route, Routes } from "react-router-dom";
+import {
+  NavLink,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Sidebar from "./components/Sidebar";
 import DashboardPage from "./pages/Dashboard";
+import LandingPage from "./pages/LandingPage/LandingPage";
+import LocationSelectionPage from "./pages/LocationSelection/LocationSelection";
+import LoginPage from "./pages/LoginPage/LoginPage";
+import RegistrationPage from "./pages/RegistrationPage/RegistrationPage";
 import {
   dashboardLocations,
   type DashboardLocation,
@@ -316,7 +326,17 @@ export function LegacyDashboard() {
 }
 
 function DashboardLayout() {
-  const [location, setLocation] = useState<DashboardLocation>("Kolhapur");
+  const locationState = useLocation().state;
+  const initialLocation =
+    typeof locationState === "object" &&
+    locationState !== null &&
+    "location" in locationState &&
+    (locationState.location === "Kolhapur" ||
+      locationState.location === "Sangli")
+      ? locationState.location
+      : "Kolhapur";
+  const [location, setLocation] =
+    useState<DashboardLocation>(initialLocation);
 
   return (
     <div className="min-h-screen bg-[#080F1E] text-white">
@@ -523,10 +543,75 @@ function NotFoundLayout() {
   );
 }
 
+function AuthPageLayout({ children }: { children: ReactNode }) {
+  return (
+    <div className="login-page">
+      <div className="login-brand">
+        <div className="mountain-logo">
+          <Mountain aria-hidden="true" />
+        </div>
+        <h2>
+          RiskCast <span>AI</span>
+        </h2>
+      </div>
+      <p className="auth-integration-note" role="status">
+        Authentication is not connected. Continuing uses a frontend-only flow;
+        credentials are not verified or saved.
+      </p>
+      {children}
+    </div>
+  );
+}
+
 function App() {
+  const navigate = useNavigate();
+
   return (
     <Routes>
-      <Route path="/" element={<Navigate replace to="/dashboard" />} />
+      <Route
+        path="/"
+        element={
+          <LandingPage
+            onLogin={() => navigate("/login")}
+            onRegister={() => navigate("/register")}
+          />
+        }
+      />
+      <Route
+        path="/login"
+        element={
+          <AuthPageLayout>
+            <LoginPage
+              onContinueToLocation={() => navigate("/location-selection")}
+              onCreateAccount={() => navigate("/register")}
+            />
+          </AuthPageLayout>
+        }
+      />
+      <Route
+        path="/register"
+        element={
+          <AuthPageLayout>
+            <RegistrationPage
+              onBackToLogin={() => navigate("/login")}
+              onContinueToLocation={() => navigate("/location-selection")}
+            />
+          </AuthPageLayout>
+        }
+      />
+      <Route
+        path="/location-selection"
+        element={
+          <AuthPageLayout>
+            <LocationSelectionPage
+              onBackToRegistration={() => navigate("/register")}
+              onLocationSelected={(location) =>
+                navigate("/dashboard", { state: { location } })
+              }
+            />
+          </AuthPageLayout>
+        }
+      />
       <Route path="/dashboard" element={<DashboardLayout />} />
       <Route path="/live-monitoring" element={<LiveMonitoringLayout />} />
       <Route path="/monitoring" element={<LiveMonitoringLayout />} />

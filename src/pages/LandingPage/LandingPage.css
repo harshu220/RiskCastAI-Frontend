@@ -1,0 +1,154 @@
+.landing-page {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px;
+  color: #ffffff;
+  background: #061321;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+}
+
+.landing-page * {
+  box-sizing: border-box;
+}
+
+.landing-page .navbar {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 7%;
+  border-bottom: 1px solid #00d9e9;
+  background: #061a28;
+}
+
+.landing-page .logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.landing-page .logo span,
+.landing-page .hero-content h1 span {
+  color: #00d9e9;
+}
+
+.landing-page .nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.landing-page .nav-links a,
+.landing-page .nav-links button {
+  padding: 0;
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.landing-page .nav-links a:hover,
+.landing-page .nav-links button:hover {
+  color: #00d9e9;
+}
+
+.landing-page .hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 60px 8%;
+  border: 2px solid #00d9e9;
+  border-radius: 0 0 15px 15px;
+  background:
+    linear-gradient(90deg, #03111ef5 0%, #03111ec7 42%, #03111e1f 100%),
+    url('../../assets/hero.png') center / cover no-repeat;
+}
+
+.landing-page .hero-content {
+  max-width: 540px;
+}
+
+.landing-page .hero-content h1 {
+  margin-bottom: 18px;
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 800;
+}
+
+.landing-page .hero-content h2 {
+  margin-bottom: 15px;
+  font-size: clamp(21px, 2.5vw, 30px);
+  line-height: 1.4;
+}
+
+.landing-page .hero-content p {
+  color: #d1e0e9;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.landing-page .hero-buttons {
+  display: flex;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.landing-page .hero-buttons button {
+  padding: 12px 25px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.landing-page .get-started {
+  border: 1px solid #00d9e9;
+  color: #061321;
+  background: #00d9e9;
+}
+
+.landing-page .get-started:hover {
+  background: #00f0ff;
+}
+
+.landing-page .register-button {
+  border: 1px solid #00d9e9;
+  color: #00d9e9;
+  background: transparent;
+}
+
+.landing-page .register-button:hover {
+  background: #00d9e91a;
+}
+
+@media (max-width: 650px) {
+  .landing-page .navbar {
+    height: auto;
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px 5%;
+  }
+
+  .landing-page .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .landing-page .hero {
+    min-height: 570px;
+    padding: 45px 7%;
+    background-position: center;
+  }
+
+  .landing-page .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .landing-page .hero-content h2 {
+    font-size: 21px;
+  }
+}

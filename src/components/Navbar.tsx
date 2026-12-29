@@ -1,5 +1,6 @@
 
 import { MapPin, Bell, CalendarDays, UserCircle } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 interface NavbarProps {
   title: string;
@@ -18,6 +19,7 @@ export default function Navbar({
   onLocationChange,
   showTime = false,
 }: NavbarProps) {
+  const navigate = useNavigate();
   const today = new Date();
 
   return (
@@ -74,15 +76,21 @@ export default function Navbar({
         <button
           type="button"
           aria-label="Notifications"
-          className="relative rounded-lg border border-cyan-400/30 p-2 hover:bg-cyan-400/10"
+          onClick={() => navigate("/alerts")}
+          className="relative cursor-pointer rounded-lg border border-cyan-400/30 p-2 transition-colors hover:border-cyan-300/60 hover:bg-cyan-400/10"
         >
           <Bell size={19} className="text-cyan-300" />
         </button>
 
-        <div className="flex items-center gap-2">
+        <button
+          type="button"
+          aria-label="User Profile"
+          onClick={() => navigate("/profile")}
+          className="flex cursor-pointer items-center gap-2 rounded-lg border border-transparent px-2 py-1 transition-colors hover:border-cyan-400/30 hover:bg-cyan-400/10"
+        >
           <UserCircle size={30} className="text-cyan-300" />
           <span className="text-sm">User</span>
-        </div>
+        </button>
 
       </div>
     </header>

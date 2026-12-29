@@ -1,0 +1,379 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+/* MAIN LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 40px 20px;
+  overflow-x: hidden;
+
+  background:
+    linear-gradient(
+      rgba(3, 18, 32, 0.38),
+      rgba(3, 18, 32, 0.52)
+    ),
+    url('../../assets/hero.png') center / cover no-repeat;
+
+  font-family: 'Inter', sans-serif;
+}
+
+/* BRAND LOGO */
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.mountain-logo {
+  width: 125px;
+  height: 70px;
+  color: #00e5f5;
+  filter: drop-shadow(0 0 10px #00e5f5);
+}
+
+.mountain-logo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.login-brand h2 {
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  margin: 5px 0 0;
+}
+
+.login-brand h2 span {
+  color: #00e5f5;
+}
+
+.auth-integration-note {
+  width: 100%;
+  max-width: 500px;
+  margin: 0 0 16px;
+  color: #c1d0db;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* LOGIN CARD */
+
+.login-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 38px 35px;
+
+  border: 1px solid #54d9ee;
+  border-radius: 17px;
+
+  background: rgba(5, 25, 43, 0.90);
+  backdrop-filter: blur(14px);
+
+  box-shadow:
+    0 0 28px rgba(0, 217, 233, 0.24),
+    inset 0 0 20px rgba(0, 217, 233, 0.05);
+}
+
+.login-card h1 {
+  color: #ffffff;
+  text-align: center;
+  font-size: 25px;
+  font-weight: 700;
+  margin: 0 0 30px;
+}
+
+/* INPUT FIELDS */
+
+.login-input {
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 0 16px;
+  margin-bottom: 19px;
+
+  border: 1px solid #63869a;
+  border-radius: 9px;
+
+  background: rgba(2, 15, 28, 0.75);
+  transition: 0.3s;
+}
+
+.login-input:focus-within {
+  border-color: #00e5f5;
+  box-shadow: 0 0 13px #00d9e944;
+}
+
+.input-icon {
+  color: #d5e8f2;
+  flex-shrink: 0;
+}
+
+.input-icon svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+.login-input input {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  color: #ffffff;
+  background: transparent;
+
+  font-size: 15px;
+}
+
+.login-input input::placeholder {
+  color: #c1d0db;
+}
+
+.eye-button {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: #d5e8f2;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+/* LOGIN OPTIONS */
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  margin: 22px 0 27px;
+  font-size: 14px;
+}
+
+.login-options label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.login-options input {
+  width: 17px;
+  height: 17px;
+  accent-color: #00d9e9;
+  cursor: pointer;
+}
+
+.login-options a {
+  color: #bfeaf0;
+  text-decoration: none;
+}
+
+.login-options a:hover {
+  color: #00e5f5;
+  text-decoration: underline;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+  width: 100%;
+  height: 56px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(90deg, #00cddd, #00e5f5);
+  color: #031521;
+
+  font-size: 18px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-button span {
+  margin-left: 12px;
+  font-size: 22px;
+}
+
+.login-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 22px #00d9e977;
+}
+
+.auth-switch,
+.back-button {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border: none;
+  background: transparent;
+  color: #b8d5e3;
+  text-align: center;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.auth-switch strong {
+  color: #22dff2;
+}
+
+/* ACCOUNT SETUP */
+
+.account-setup {
+  width: 100%;
+  max-width: 430px;
+}
+
+.setup-card {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #48cfe7;
+  border-radius: 8px;
+  background: rgba(5, 25, 43, 0.94);
+  box-shadow:
+    0 0 24px rgba(0, 217, 233, 0.18),
+    inset 0 0 18px rgba(0, 217, 233, 0.04);
+  backdrop-filter: blur(14px);
+}
+
+.setup-heading {
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-bottom: 1px solid #3485a0;
+  background: rgba(12, 50, 74, 0.82);
+}
+
+.setup-heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.step-number {
+  color: #6be4f2;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.setup-card form {
+  padding: 18px 20px 17px;
+}
+
+.setup-card h3 {
+  margin: 0 0 12px;
+  color: #d8eef5;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.setup-button {
+  width: 100%;
+  height: 43px;
+  margin-top: 7px;
+  border: none;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #00aebf, #24d4e7);
+  color: #06202c;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(0, 217, 233, 0.25);
+}
+
+.setup-button:hover {
+  filter: brightness(1.08);
+}
+
+.back-button {
+  margin-top: 9px;
+  font-size: 11px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+  .login-page {
+    padding: 25px 16px;
+  }
+
+  .mountain-logo {
+    width: 100px;
+    height: 55px;
+  }
+
+  .login-brand h2 {
+    font-size: 22px;
+  }
+
+  .login-card {
+    max-width: 100%;
+    padding: 27px 20px;
+  }
+
+  .login-card h1 {
+    font-size: 20px;
+  }
+
+  .login-input {
+    height: 52px;
+  }
+
+  .login-input input {
+    font-size: 13px;
+  }
+
+  .login-options {
+    font-size: 11px;
+  }
+
+  .login-button {
+    height: 49px;
+  }
+
+  .account-setup {
+    max-width: 100%;
+  }
+
+  .setup-card form {
+    padding: 15px 14px 14px;
+  }
+
+  .setup-heading {
+    height: 48px;
+  }
+}
